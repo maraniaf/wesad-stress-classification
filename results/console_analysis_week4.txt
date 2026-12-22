@@ -1,0 +1,108 @@
+434 windows, 15 subjects, stress fraction 0.350
+
+==============================================================================
+1. FEATURE ABLATION (logistic regression, MLE, LOSO)
+==============================================================================
+configuration                         acc   d_acc     F1  bal.acc  worse/better subjects
+ALL FEATURES                        0.841  +0.000  0.744    0.828  0/0
+drop eda_mean                       0.854  +0.014  0.761    0.841  0/2
+drop eda_std                        0.785  -0.056  0.660    0.769  5/5
+drop temp_mean                      0.841  +0.000  0.756    0.830  1/1
+drop temp_std                       0.845  +0.005  0.747    0.832  0/2
+drop acc_mean                       0.845  +0.005  0.749    0.832  0/2
+drop acc_std                        0.830  -0.011  0.694    0.809  6/3
+drop hr_mean                        0.813  -0.028  0.688    0.792  7/3
+drop group: EDA (mean,std)          0.741  -0.100  0.486    0.681  9/2
+drop group: Temp (mean,std)         0.841  +0.000  0.745    0.828  2/2
+drop group: Movement (mean,std)     0.841  +0.001  0.702    0.818  5/3
+drop group: Heart rate              0.813  -0.028  0.688    0.792  7/3
+only group: EDA (mean,std)          0.734  -0.106  0.411    0.668  11/4
+only group: Temp (mean,std)         0.688  -0.152  0.187    0.569  13/2
+only group: Movement (mean,std)     0.808  -0.033  0.648    0.761  8/6
+only group: Heart rate              0.773  -0.068  0.540    0.718  7/2
+
+Features are correlated, so dropping one can be masked by another;
+differences of ~0.01 are well inside the subject-to-subject spread (~0.18).
+
+saved ablation_week4.csv
+==============================================================================
+2. WHO FAILS? per-subject physiology vs LOSO balanced accuracy (logreg MLE)
+==============================================================================
+subj   baseHR  HRrise  baseEDA  EDArise    acc  bal.acc
+S2       72.1     4.6     1.92    -0.14   0.64     0.50
+S3       54.4    30.0     7.00     1.46   0.93     0.92
+S4       60.3    19.0     1.28     2.87   0.93     0.89
+S5       62.8    26.0     4.07     5.54   1.00     1.00
+S6       69.3     9.2     6.81     2.45   0.93     0.95
+S7       70.6    13.3    11.48     6.63   0.79     0.84
+S8       70.9    20.0     3.87    -0.03   0.93     0.91
+S9       76.6     2.4     1.73     1.63   0.59     0.44
+S10      99.1     6.9     0.79     1.08   0.37     0.50
+S11      74.2    50.2     6.07     0.89   1.00     1.00
+S13      86.9    21.7     2.35     2.35   0.76     0.82
+S14      73.2    54.6     2.81     0.16   1.00     1.00
+S15      82.8     1.6     1.79     1.64   0.80     0.73
+S16      65.3    62.3     0.97     3.04   1.00     1.00
+S17      66.1    46.6     5.42     1.87   0.93     0.93
+
+Spearman correlation with balanced accuracy (n = 15 subjects; descriptive only):
+  HR rise under stress           rho = +0.84  p = 0.000
+  |resting HR - others' mean|    rho = -0.18  p = 0.529
+  EDA rise under stress          rho = +0.21  p = 0.454
+  |resting EDA - others' mean|   rho = -0.16  p = 0.559
+With so few subjects, treat p-values as rough guides, not proof.
+
+saved subjects_week4.csv
+saved fig_reactivity.png (dashed line = chance, balanced accuracy 0.5)
+
+==============================================================================
+3. MODEL COMPARISON with Wilcoxon signed-rank tests on per-subject accuracy
+==============================================================================
+perceptron mean accuracy over 10 seeds: 0.800 (seed-to-seed sd 0.024, range 0.755 to 0.839)
+pocket     mean accuracy over 10 seeds: 0.797 (seed-to-seed sd 0.011, range 0.775 to 0.813)
+
+A vs B                                         mean diff  A>B / A<B        p
+logreg (MLE) vs majority-class                    +0.190    12/2       0.004
+logreg (MLE) vs perceptron                        +0.040    11/3       0.074
+pocket vs perceptron                              -0.003     7/7       0.925
+logreg (MLE) vs pocket                            +0.043     7/4       0.131
+logreg + ridge (CV) vs logreg (MLE)               +0.000     4/4       0.833
+
+Five comparisons: a Bonferroni-adjusted threshold is 0.05/5 = 0.01.
+Perceptron/pocket per-subject accuracies are averaged over seeds before testing.
+
+saved tests_week4.csv
+==============================================================================
+4. EXTENSION: per-subject normalization (NOT strict LOSO; label clearly in report)
+==============================================================================
+variant / model                                                   acc     F1  bal.acc
+strict (train-subject stats only) | logreg                      0.841  0.744    0.828
+strict (train-subject stats only) | logreg+ridge                0.841  0.707    0.814
+A: per-subject z-score (unlabeled test data) | logreg           0.975  0.964    0.972
+A: per-subject z-score (unlabeled test data) | logreg+ridge     0.974  0.966    0.975
+B: baseline-calibrated (5 labeled baseline w | logreg           0.979  0.971    0.977
+B: baseline-calibrated (5 labeled baseline w | logreg+ridge     0.955  0.908    0.939
+
+Per-subject accuracy, logreg (MLE):
+subj    strict        A        B
+S2        0.64     0.93     0.93
+S3        0.93     0.93     0.93
+S4        0.93     1.00     1.00
+S5        1.00     1.00     1.00
+S6        0.93     0.97     0.97
+S7        0.79     0.97     1.00
+S8        0.93     0.93     1.00
+S9        0.59     0.96     1.00
+S10       0.37     0.97     0.93
+S11       1.00     1.00     1.00
+S13       0.76     1.00     1.00
+S14       1.00     1.00     1.00
+S15       0.80     0.97     1.00
+S16       1.00     1.00     1.00
+S17       0.93     1.00     0.93
+
+A uses unlabeled data from the person being tested; B additionally needs labelled
+baseline windows from that person. Both break the proposal's strict rule, so report
+them as 'how much is lost by never seeing the test person', not as the headline.
+
+saved norm_week4.csv

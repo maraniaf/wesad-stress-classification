@@ -1,0 +1,20 @@
+# Dataset: download separately, never commit
+WESAD/
+*.pkl
+
+# Outputs the scripts write to the repo root (copy keepers into results/)
+/*.csv
+/*.png
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
