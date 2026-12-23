@@ -2,7 +2,7 @@
 
 Stress vs. baseline classification on the public WESAD dataset using classical machine learning models implemented **from scratch in NumPy**, evaluated with strict **leave-one-subject-out (LOSO)** cross-validation and all tuning nested inside the training subjects.
 
-Final project for Northeastern CS6140 (Machine Learning), Fall 2026. Full write-up: [`report/main.pdf`](report/main.pdf).
+Final project for Northeastern CS6140 (Machine Learning), Fall 2026. Full write-up in report folder.
 
 ## Key findings
 
@@ -65,7 +65,7 @@ The heart-rate detector was checked visually against raw ECG for S3, S11, and S1
 │   └── make_report_figures.py   # redraws figures/ from recorded results
 ├── figures/                 # report figures
 ├── results/                 # console output, CSVs, ECG check plots
-├── report/main.pdf          # full write-up
+├── report/                  # full write-up
 └── requirements.txt
 ```
 
@@ -108,12 +108,12 @@ The perceptron and pocket take a `seed`. Tables use seed 0 and the significance 
 
 Schmidt, P., Reiss, A., Duerichen, R., Marberger, C., & Van Laerhoven, K. (2018). Introducing WESAD, a multimodal dataset for wearable stress and affect detection. *Proceedings of the 20th ACM International Conference on Multimodal Interaction*, 400–408.
 
-The full reference list is in `report/main.pdf`.
+The full reference list is in report.
 
 ## Acknowledgments
 
-Kaggle notebooks (*Building Logistic Regression* by redhorse22, *Perceptron Learning Algorithm* by swapnilchaki) and Claude (Anthropic) helped with the choice of models and evaluation strategy. See the AI-use statement in `report/main.pdf`.
+Kaggle notebooks (*Building Logistic Regression* by redhorse22, *Perceptron Learning Algorithm* by swapnilchaki) and Claude (Anthropic) helped with the choice of models and evaluation strategy. See the AI-use statement in report.
 
 ## Author
 
-**Marania Fredlaing** – MS Computer Science (HCI), Northeastern University
+**Marania Fredlaing** – MS Computer Science, Northeastern University
